@@ -1,4 +1,5 @@
 import type { L10n } from '@/lib/i18n';
+import { site } from './site';
 
 export const greeting = {
   title: { ja: '代表挨拶', en: 'Message from the President' } satisfies L10n,
@@ -37,11 +38,11 @@ export const companyFacts: Fact[] = [
   },
   {
     label: { ja: 'TEL', en: 'Tel' },
-    value: { ja: '0120-202-684', en: '0120-202-684' },
+    value: { ja: site.tel, en: site.tel },
   },
   {
     label: { ja: 'FAX', en: 'Fax' },
-    value: { ja: '+81-45-341-3456', en: '+81-45-341-3456' },
+    value: { ja: site.fax, en: site.fax },
   },
   {
     label: { ja: 'Email', en: 'Email' },

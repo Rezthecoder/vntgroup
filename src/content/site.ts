@@ -17,9 +17,9 @@ export const site = {
     ja: '神奈川県横浜市中区弥生町2-15-1 ストークタワー大通り公園III',
     en: 'Stork Tower Odori Koen III, 2-15-1 Yayoicho, Naka-ku, Yokohama, Kanagawa',
   },
-  tel: '0120-202-684',
+  tel: '045-341-3455', // from VNT, 30 Nov 2026 (was 0120-202-684)
   telGroup: '080-4097-9552',
-  fax: '+81-45-341-3456',
+  fax: '03-6800-3784', // from VNT, 30 Nov 2026 (was +81-45-341-3456)
   email: 'info@vntgroup.co.jp',
   mapEmbed:
     'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d6501.145455687335!2d139.629868!3d35.440613!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60185dfe98960019%3A0x59202d0fd4a3126f!2z44K544OI44O844Kv44K_44Ov44O85aSn6YCa44KK5YWs5ZyS77yT!5e0!3m2!1sen!2sjp!4v1748839726463!5m2!1sen!2sjp',
