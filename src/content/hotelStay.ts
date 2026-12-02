@@ -522,6 +522,8 @@ const stays: Record<Hotel['slug'], HotelStay> = {
   },
 
   nagoya: {
+    // ホテル概要 photos one above the other, same 4:3 size, as on Fuji (2 Dec 2026).
+    separatePhotos: true,
     // Photo strips. 周辺景色 = Nagoya sights (not rooms); 内景色 = rooms + bathroom.
     scenery: {
       inside: ['/images/nagoya/room-double-v2.webp', '/images/nagoya/nagoya-03.webp', '/images/nagoya/room-twin-v2.webp', '/images/nagoya/room-triple-v2.webp'],

@@ -149,8 +149,9 @@ export const hotels: Hotel[] = [
     nameJa: '名古屋プレミアムホテル',
     stars: 3,
     location: { ja: '愛知県 稲沢市・国府宮', en: 'Konomiya, Inazawa, Aichi' },
-    hero: '/images/nagoya/nagoya-05.webp',
-    cardImage: '/images/nagoya/nagoya-05.webp',
+    // Blue rooms only: the client's own photos replace the red-bed image (2 Dec 2026).
+    hero: '/images/nagoya/room-triple-v2.webp',
+    cardImage: '/images/nagoya/room-triple-v2.webp',
     tagline: {
       ja: '心踊る、名古屋の旅のよりどころ。',
       en: 'A heart-lifting home base for your Nagoya trip.',
@@ -162,7 +163,7 @@ export const hotels: Hotel[] = [
         ja: '当ホテルは、名古屋市内に位置する、\n旅の拠点として便利なホテルです。\n\n滞在中は、名古屋名物の味噌カツやひつまぶしなどの\nグルメを楽しんだり、\n熱田神宮や徳川美術館などの歴史あるスポットを訪れたりと、\nこの街ならではの魅力に触れることができます。\n\n観光にもビジネスにも最適な立地で、心地よい名古屋滞在をお手伝いします。',
         en: 'A convenient base for travelling Nagoya.\n\nDuring your stay, enjoy local specialities such as miso katsu and hitsumabushi, or visit historic places like Atsuta Shrine and the Tokugawa Art Museum — the charms only this city has.\n\nWell placed for sightseeing and business alike, we help make your Nagoya stay a comfortable one.',
       },
-      image: '/images/nagoya/nagoya-05.webp',
+      image: '/images/nagoya/room-double-v2.webp',
     },
     about: {
       title: { ja: '名古屋と共に泊まる、贅沢なひととき', en: 'A luxurious stay, together with Nagoya' },
