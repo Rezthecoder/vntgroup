@@ -800,6 +800,9 @@ const stays: Record<Hotel['slug'], HotelStay> = {
   },
 
   toji: {
+    // ホテル概要 photos one above the other, same 4:3 size, as on Fuji and Nagoya (2 Dec 2026).
+    separatePhotos: true,
+    separatePhotoFocus: '75% center', // keeps the pagoda window in frame
     // Photo strips: 内景色 = rooms + bathroom only; 周辺景色 = nearby sights only.
     scenery: {
       inside: ['/images/toji/toji-04.webp', '/images/toji/toji-08.webp', '/images/nagoya/nagoya-03.webp'],
