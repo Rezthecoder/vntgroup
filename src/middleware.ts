@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { defaultLocale, locales } from '@/lib/i18n';
+import { siteLocked } from '@/lib/siteLock';
 
 const PUBLIC_FILE = /\.(.*)$/;
 
@@ -14,6 +15,14 @@ export function middleware(request: NextRequest) {
     PUBLIC_FILE.test(pathname)
   ) {
     return NextResponse.next();
+  }
+
+  // Payment hold: only the Japanese home page can be opened.
+  if (siteLocked && pathname !== `/${defaultLocale}`) {
+    const home = request.nextUrl.clone();
+    home.pathname = `/${defaultLocale}`;
+    home.search = '';
+    return NextResponse.redirect(home, 307);
   }
 
   const hasLocale = locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));

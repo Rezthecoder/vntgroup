@@ -3,6 +3,7 @@ import { ColorReveal } from '@/components/motion/ColorReveal';
 import Preloader, { introInitScript } from '@/components/motion/Preloader';
 import { LangLoader } from '@/components/motion/LangLoader';
 import { pageMeta, siteOrigin } from '@/lib/seo';
+import { siteLocked } from '@/lib/siteLock';
 import { ThemeRestore, themeInitScript } from '@/components/layout/ThemeToggle';
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
@@ -93,7 +94,19 @@ export default async function LocaleLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href={GOOGLE_FONTS_CSS} />
       </head>
-      <body>
+      <body data-site-locked={siteLocked ? '' : undefined}>
+        {siteLocked && (
+          <>
+            {/* Payment hold: nothing on the page can be clicked or submitted. */}
+            <style>{`body[data-site-locked] a, body[data-site-locked] button, body[data-site-locked] input, body[data-site-locked] select, body[data-site-locked] textarea, body[data-site-locked] [role='button'] { pointer-events: none !important; cursor: default !important; }`}</style>
+            <script
+              dangerouslySetInnerHTML={{
+                __html:
+                  "['click','submit','keydown'].forEach(function(t){document.addEventListener(t,function(e){if(t==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;var el=e.target&&e.target.closest&&e.target.closest('a,button,form,[role=button]');if(el){e.preventDefault();e.stopPropagation();}},true);});",
+              }}
+            />
+          </>
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }}
